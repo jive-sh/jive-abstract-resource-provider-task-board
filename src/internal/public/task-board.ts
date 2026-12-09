@@ -13,6 +13,8 @@ export const taskBoard = defineProvider({
   resourceTypes: {
     board: defineResourceType({
       module: "boards",
+      label: "Boards",
+      description: "Boards that hold tasks",
       spec: v.object({ name: v.string() }),
       resource: v.object({ id: v.string(), name: v.string(), url: v.string() }),
       changes: v.object({ name: v.optional(v.string()) }),
@@ -28,6 +30,8 @@ export const taskBoard = defineProvider({
     }),
     task: defineResourceType({
       module: "tasks",
+      label: "Tasks",
+      description: "Tasks on each board",
       spec: v.object({ board: v.string(), title: v.string(), description: v.optional(v.string()) }),
       resource: v.object({
         id: v.string(),
