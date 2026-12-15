@@ -18,9 +18,12 @@ This package is a library with no sign-in and no CLI. Signing in, the gate that 
 | `board` | Boards | `boards` | A board that holds tasks | `read` (get, list), `write` (update, remove) |
 | `task` | Tasks | `tasks` | A task on a board, with its title, description, status and assignee | `read` (get, list), `write` (create, update, remove) |
 
-A board's id is the board's own key. A task's id is `<board>/<the board's key for the task>`, such as `ABC/ABC-12`, so
-a grant on a board reaches every task on it. A board's key is the host's to give, so there is no id to check a grant on
-before it exists, and creating a board is refused.
+A board's id is its key. A task's id is `<board>/<the board's key for the task>`, such as `ABC/ABC-12`.
+A grant on a board doesn't grant access to its tasks. Board creation is refused because the host assigns the key
+only after creation.
+
+To read one task, a workflow declares a named `task` with `read` permission. The workflow's organization binds
+that name to a task such as `ABC/ABC-12` on its own task board connector.
 
 The definition is in `src/internal/public/task-board.ts`.
 
